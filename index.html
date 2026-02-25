@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龍蝦賽務戰情室 | LOBSTER DASHBOARD</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #f97316; /* 龍蝦橘 */
+            --success: #22c55e;
+            --warning: #eab308;
+            --danger: #ef4444;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--card-bg);
+            padding-bottom: 10px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .timestamp {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid transparent;
+        }
+        .card-weider { border-left-color: var(--accent); }
+        .card-procurement { border-left-color: var(--warning); }
+        .card-system { border-left-color: var(--success); }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .status-badge {
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            background-color: rgba(255,255,255,0.1);
+        }
+        .progress-container {
+            margin-top: 15px;
+        }
+        .progress-bar {
+            height: 8px;
+            background-color: #334155;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent);
+            width: 50%;
+        }
+        .list-item {
+            margin-top: 10px;
+            font-size: 14px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 8px;
+        }
+        .list-item:last-child { border-bottom: none; }
+        .label { font-weight: bold; color: var(--text-secondary); margin-right: 5px; }
+        
+        .lobster-mascot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 50px;
+            filter: drop-shadow(0 0 10px var(--accent));
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><span>🦞</span> 龍蝦賽務戰情室</h1>
+        <div class="timestamp">最後更新：2026-02-24 16:08</div>
+    </div>
+
+    <div class="grid">
+        <!-- 威德提案卡片 -->
+        <div class="card card-weider">
+            <h2>威德 (Weider) 合作進度 <span class="status-badge" style="color:var(--accent)">已遞件</span></h2>
+            <div class="progress-container">
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:12px;">
+                    <span>進度：初步聯繫</span>
+                    <span>40%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+            </div>
+            <div class="list-item"><span class="label">目標信箱:</span> cs@sbcbiotech.com</div>
+            <div class="list-item"><span class="label">目前狀態:</span> 2/24 14:02 正式遞件，等待回覆中</div>
+            <div class="list-item"><span class="label">核心指標:</span> 345 萬次曝光預估 / 200萬規格</div>
+        </div>
+
+        <!-- 標案追蹤卡片 -->
+        <div class="card card-procurement">
+            <h2>標案偵查戰報 <span class="status-badge" style="color:var(--warning)">每日監控中</span></h2>
+            <div class="list-item"><span class="label">今日掃描:</span> 無符合之電競新標案</div>
+            <div class="list-item"><span class="label">關鍵字:</span> 電競、賽事、活動企劃</div>
+            <div class="list-item"><span class="label">下回預告:</span> 預計 3 月進入標案高峰期</div>
+            <div class="list-item" style="color:var(--success)">● 標案企劃自動化模組已就緒</div>
+        </div>
+
+        <!-- 系統狀態卡片 -->
+        <div class="card card-system">
+            <h2>龍蝦核心狀態 <span class="status-badge" style="color:var(--success)">運作正常</span></h2>
+            <div class="list-item"><span class="label">官方帳號:</span> ⚠️ 申訴中 (預計 2/26 恢復)</div>
+            <div class="list-item"><span class="label">備援模式:</span> DK 帳號代發 (Active)</div>
+            <div class="list-item"><span class="label">工作目錄:</span> C:\Users\User\clawd</div>
+            <div class="list-item"><span class="label">待辦任務:</span> 新竹電競升級計畫書大綱研擬</div>
+        </div>
+    </div>
+
+    <div class="lobster-mascot">🦞</div>
+
+    <script>
+        // 以後龍蝦可以自動修改這個檔案來更新內容
+    </script>
+</body>
+</html>
